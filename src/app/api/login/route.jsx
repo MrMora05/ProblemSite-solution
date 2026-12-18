@@ -138,6 +138,17 @@ export async function POST(request) {
     // Extract the validated values (type-safe after Zod passes)
     const { email, password } = validation.data;
 
+    // The X-Forwarded-For header is set by the client and can be changed on every
+    // request, so the IP limit alone can be bypassed. Also limit attempts per account.
+    const accountKey = `account:${email.trim().toLowerCase()}`;
+    const accountLimit = checkRateLimit(accountKey);
+    if (!accountLimit.allowed) {
+        return NextResponse.json(
+            { message: 'Слишком много попыток входа. Повторите позже.' },
+            { status: 429, headers: { 'Retry-After': String(Math.ceil((accountLimit.resetAt - Date.now()) / 1000)) } }
+        );
+    }
+
     // ─────────────────────────────────────────────────────────────────────────
     // STEP 3 : Read the user database and find the user by email
     // ─────────────────────────────────────────────────────────────────────────
@@ -180,6 +191,7 @@ export async function POST(request) {
 
     // Clear the rate limit counter for this IP — a successful login resets the window
     resetRateLimit(ip);
+    resetRateLimit(accountKey);
 
     // Return the user data, explicitly excluding the password field
     const { password: _excluded, ...safeUser } = user;
