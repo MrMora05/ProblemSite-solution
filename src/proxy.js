@@ -82,12 +82,17 @@ function isPublicPath(pathname) {
  * @param {import('next/server').NextRequest} request - The incoming request object
  * @returns {NextResponse} Either NextResponse.next() to proceed, or a redirect response
  */
-export function middleware(request) {
+export function proxy(request) {
     const { pathname } = request.nextUrl;
 
     // ─────────────────────────────────────────────────────────────────────────
     // Step 1 : If this is a public path, let the request through immediately.
     // ─────────────────────────────────────────────────────────────────────────
+    // Participant counts are shown to everyone; writes are checked by the route itself
+    if (request.method === 'GET' && (pathname === '/api/inscriptions' || pathname.startsWith('/api/inscriptions/'))) {
+        return NextResponse.next();
+    }
+
     if (isPublicPath(pathname)) {
         return NextResponse.next();
     }

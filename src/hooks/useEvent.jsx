@@ -189,7 +189,8 @@ export const useEventsFiltered = (initialCategory) => {
                 const title = event.title.toLowerCase();
 
                 // Match dans titre OU description
-                return title.includes(searchText);
+                const description = (event.description || '').toLowerCase();
+                return title.includes(searchText) || description.includes(searchText);
             });
 
         // ─────────────────────────────────────────────────────────
