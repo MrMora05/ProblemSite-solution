@@ -1,6 +1,8 @@
 'use client';
 
 import Link from "next/link";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { useEventsFiltered } from "@/hooks/useEvent";
 import { useCategories } from "@/hooks/useCategory";
 import EventCard from "@/components/EventCard";
@@ -19,6 +21,15 @@ import {
 } from "@/components/ui/select";
 
 export default function EventsPage() {
+    return (
+        <Suspense fallback={null}>
+            <EventsList />
+        </Suspense>
+    );
+}
+
+function EventsList() {
+    const searchParams = useSearchParams();
     const {
         filteredEvents: events,
         categoryFilter,
@@ -28,7 +39,7 @@ export default function EventsPage() {
         setSearchFilter,
         includePastEvent,
         setIncludePastEvent
-    } = useEventsFiltered();
+    } = useEventsFiltered(searchParams.get('category') ?? undefined);
 
     const { categories } = useCategories();
 

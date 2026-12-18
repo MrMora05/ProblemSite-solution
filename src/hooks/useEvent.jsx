@@ -113,7 +113,7 @@ export const useEvent = (id) => {
  *   );
  * }
  */
-export const useEventsFiltered = () => {
+export const useEventsFiltered = (initialCategory) => {
     // Récupération des événements bruts depuis le context
     const { events, isLoading: eventsLoading } = useEvents();
 
@@ -125,7 +125,7 @@ export const useEventsFiltered = () => {
      * Filtre par catégorie
      * @type {string|undefined} - ID de catégorie ou undefined pour "toutes"
      */
-    const [categoryFilter, setCategoryFilter] = useState(undefined);
+    const [categoryFilter, setCategoryFilter] = useState(initialCategory);
 
     /**
      * Filtre par recherche textuelle
@@ -171,7 +171,7 @@ export const useEventsFiltered = () => {
             // ─────────────────────────────────────────────────────
             .filter((event) => {
                 // Pas de filtre sélectionné = on garde tout
-                if (!categoryFilter || categoryFilter === 'all' || searchFilter) return true;
+                if (!categoryFilter || categoryFilter === 'all') return true;
 
                 // Comparaison stricte (string vs string)
                 return String(event.category) === String(categoryFilter);

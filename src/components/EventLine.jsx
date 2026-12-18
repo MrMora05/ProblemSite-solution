@@ -91,6 +91,7 @@ export default function EventLine({ id }) {
                     /* Image de l'événement optimisée */
                     <Image
                         src={event.image}
+                        unoptimized={!event.image.startsWith('/')}
                         alt={event.title}
                         fill
                         sizes="48px"

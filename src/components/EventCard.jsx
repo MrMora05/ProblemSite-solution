@@ -105,6 +105,7 @@ export default function EventCard({ id }) {
                 {event.image ? (
                     <Image
                         src={event.image}
+                        unoptimized={!event.image.startsWith('/')}
                         alt={event.title}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -131,7 +132,7 @@ export default function EventCard({ id }) {
             {/* ==================== CONTENU ==================== */}
             <CardContent className="p-5 flex flex-col flex-1">
                 {/* Titre de l'événement - tronqué à 1 ligne */}
-                <h2 className="text-xl font-bold text-gray-900 mb-2 h-7 whitespace-nowrap overflow-visible">
+                <h2 className="text-xl font-bold text-gray-900 mb-2 h-7 truncate">
                     {event.title}
                 </h2>
 

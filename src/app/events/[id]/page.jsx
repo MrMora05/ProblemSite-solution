@@ -114,6 +114,7 @@ export default function EventPage({ params }) {
                 {event.image ? (
                     <Image
                         src={event.image}
+                        unoptimized={!event.image.startsWith('/')}
                         alt={event.title}
                         fill
                         sizes="100vw"
@@ -240,7 +241,7 @@ export default function EventPage({ params }) {
                                         <span className="font-semibold text-red-700">{"Мест нет"}</span>
                                     </p>
                                 ) : (
-                                    <p className="text-center text-sm text-gray-500 mb-4">Свободных мест: <span className="font-semibold text-indigo-600">{event.maxParticipants - inscriptions.length * 2}</span>
+                                    <p className="text-center text-sm text-gray-500 mb-4">Свободных мест: <span className="font-semibold text-indigo-600">{spotsLeft}</span>
                                     </p>
                                 )}
 
@@ -250,7 +251,7 @@ export default function EventPage({ params }) {
                                             <Button onClick={handleUnregisterClick} className="w-full">{"\n                                                Отписаться от мероприятия\n                                            "}</Button>
                                         ) : (
                                             !isFull && (
-                                                <Button onClick={handleRegisterClick} className="w-full relative z-10 -mt-7 sm:mt-0">{"\n                                                    Зарегистрироваться\n                                                "}</Button>
+                                                <Button onClick={handleRegisterClick} className="w-full">{"\n                                                    Зарегистрироваться\n                                                "}</Button>
                                             )
                                         )
                                     ) : (
